@@ -1310,6 +1310,17 @@
   color: rgba(255, 255, 255, .83);
 }
 
+.footer-bottom .footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-credit a {
+  display: inline;
+  color: rgba(255, 255, 255, .83);
+}
+
 .floating-whatsapp {
   position: fixed;
   z-index: 15;
@@ -2110,8 +2121,9 @@
   .footer-column a { font-size: 8px; line-height: 1.45; }
   .footer-contact { grid-column: span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 12px; row-gap: 4px; }
   .footer-contact h3 { grid-column: span 2; }
-  .footer-bottom { min-height: 37px; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; padding: 7px 0; font-size: 7px; }
-  .footer-bottom > span:nth-child(2) { display: none; }
+  .footer-bottom { min-height: 37px; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 7px 0; font-size: 7px; }
+  .footer-bottom .footer-credit { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 6px; }
+  .footer-bottom > a { grid-column: 2; grid-row: 1; }
   .floating-whatsapp { right: 12px; bottom: 12px; min-height: 44px; padding: 0 13px; font-size: 9px; }
   .inner-page { width: calc(100% - 38px); padding: 46px 0 70px; }
   .page-intro { margin-bottom: 27px; }
