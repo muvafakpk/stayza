@@ -1337,6 +1337,17 @@
   color: rgba(255, 255, 255, .83);
 }
 
+.footer-credit .footer-admin-link {
+  color: rgba(255, 255, 255, .72);
+  font-size: 8px;
+  font-weight: 700;
+  transition: color .2s ease;
+}
+
+.footer-credit .footer-admin-link:hover {
+  color: #e8c77a;
+}
+
 .floating-whatsapp {
   position: fixed;
   z-index: 15;
