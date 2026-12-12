@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bath, BedDouble, CalendarDays,
-  Camera, Check, Compass, Heart, House, MapPin, Menu, MessageCircle,
+  Camera, Check, ChevronDown, Compass, Heart, House, MapPin, Menu, MessageCircle,
   Mountain, Search, ShieldCheck, Sparkles, Users, Waves, X,
 } from 'lucide-react'
 import './App.css'
@@ -32,9 +32,33 @@ const categories = [
 ]
 
 const stays = [
-  { id: 'misty-hillside-retreat', name: 'Misty Hillside Retreat', location: 'Wayanad, Kerala', type: 'Nature Retreat', description: 'A peaceful sample stay tucked among green hills and quiet trails.', image: photos.nature, guests: 4, amenities: ['Mountain views', 'Garden', 'Breakfast'] },
-  { id: 'the-coconut-grove', name: 'The Coconut Grove', location: 'Munnar, Kerala', type: 'Private Pool Villas', description: 'A sample villa stay imagined among Munnar’s rolling high ranges.', image: photos.villa, guests: 6, amenities: ['Private pool', 'Kitchen', 'Wi-Fi'] },
-  { id: 'monsoon-house', name: 'Monsoon House', location: 'Kakkadampoyil, Kerala', type: 'Homestays', description: 'A sample homestay idea surrounded by quiet hills and forest paths.', image: photos.homestay, guests: 3, amenities: ['Forest views', 'Local dining', 'Garden'] },
+  { id: 'misty-hillside-retreat', name: 'Family Nature Escapes', location: 'Wayanad, Kerala', type: 'Nature Retreat', description: 'Nature-led stay ideas for families planning a relaxed hill-country break.', image: photos.nature, guests: 4, amenities: ['Mountain views', 'Garden', 'Breakfast'] },
+  { id: 'the-coconut-grove', name: 'Couples’ Pool Getaways', location: 'Munnar, Kerala', type: 'Private Pool Villas', description: 'A sample pool-villa stay idea for couples looking for a slower escape.', image: photos.villa, guests: 6, amenities: ['Private pool', 'Kitchen', 'Wi-Fi'] },
+  { id: 'monsoon-house', name: 'Friends’ Cottage Breaks', location: 'Kakkadampoyil, Kerala', type: 'Homestays', description: 'Cottage-style stay ideas for friends planning a quiet trip together.', image: photos.homestay, guests: 3, amenities: ['Forest views', 'Local dining', 'Garden'] },
+]
+
+const stayDestinations = [
+  {
+    id: 'wayanad',
+    name: 'Wayanad',
+    image: photos.nature,
+    description: 'Explore nature-led stay ideas around Wayanad, Kerala.',
+    stayStyles: ['Nature stays', 'Homestays', 'Cottages'],
+  },
+  {
+    id: 'munnar',
+    name: 'Munnar',
+    image: photos.cottage,
+    description: 'Explore hillside stay ideas around Munnar, Kerala.',
+    stayStyles: ['Hillside stays', 'Homestays', 'Cottages'],
+  },
+  {
+    id: 'kakkadampoyil',
+    name: 'Kakkadampoyil',
+    image: photos.homestay,
+    description: 'Explore quiet hill-country stay ideas around Kakkadampoyil, Kerala.',
+    stayStyles: ['Hill stays', 'Homestays', 'Cottages'],
+  },
 ]
 
 function Brand({ className = '' }) {
@@ -203,23 +227,104 @@ function PageIntro({ eyebrow, title, description }) {
 function ExplorePage() {
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState(params.get('destination') || '')
-  const [category, setCategory] = useState(params.get('category') || 'All stay types')
-  const [guestCount, setGuestCount] = useState(params.get('guests') || 'Any guests')
+  const [expandedLocation, setExpandedLocation] = useState('')
   const [loading, setLoading] = useState(false)
-  const [searched, setSearched] = useState(false)
   const destinationSearch = query.trim().toLowerCase()
-  const minimumGuests = Number.parseInt(guestCount, 10)
-  const matches = stays.filter((stay) => {
-    const destinationMatches = !destinationSearch || `${stay.location} ${stay.name}`.toLowerCase().includes(destinationSearch)
-    const categoryMatches = category === 'All stay types' || stay.type.toLowerCase() === category.toLowerCase()
-    const guestCountMatches = Number.isNaN(minimumGuests) || stay.guests >= minimumGuests
-    return destinationMatches && categoryMatches && guestCountMatches
-  })
+  const visibleDestinations = stayDestinations.filter((destination) =>
+    !destinationSearch || destination.name.toLowerCase() === destinationSearch,
+  )
   const runSearch = (event) => {
-    event.preventDefault(); setLoading(true)
-    window.setTimeout(() => { setParams({ ...(query ? { destination: query } : {}), ...(category !== 'All stay types' ? { category } : {}), ...(guestCount !== 'Any guests' ? { guests: guestCount } : {}) }); setLoading(false); setSearched(true) }, 300)
+    event.preventDefault()
+    setLoading(true)
+    window.setTimeout(() => {
+      setParams(query ? { destination: query } : {})
+      const exactMatch = stayDestinations.find((destination) => destination.name.toLowerCase() === destinationSearch)
+      setExpandedLocation(exactMatch?.id || '')
+      setLoading(false)
+    }, 250)
   }
-  return <main className="inner-page"><Meta title="Explore Stays" description="Browse sample accommodation ideas and filter by destination, stay type and guest count." /><PageIntro eyebrow="Find your somewhere" title="Explore stays" description="A starting point for finding a place that feels like yours. Listings shown are illustrative samples." /><form className="explore-filters" onSubmit={runSearch}><label className="filter-search"><Search size={18} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Destination or place name" aria-label="Destination or place name" /></label><label className="filter-select"><span>Stay type</span><select value={category} onChange={(e) => setCategory(e.target.value)}><option>All stay types</option>{categories.map((item) => <option key={item.title}>{item.title}</option>)}</select></label><label className="filter-select"><span>Guests</span><select value={guestCount} onChange={(e) => setGuestCount(e.target.value)}><option>Any guests</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option></select></label><button className="button button-green" disabled={loading}>{loading ? <span className="button-spinner" /> : <Search size={17} />}{loading ? 'Searching' : 'Search'}</button></form><div className="results-heading"><span>{matches.length} sample {matches.length === 1 ? 'idea' : 'ideas'}</span><span>Pricing and availability are not provided</span></div>{matches.length ? <div className="property-grid explore-grid">{matches.map((stay) => <PropertyCard key={stay.id} stay={stay} />)}</div> : <div className="empty-results"><Compass size={28} /><h2>No sample stays found</h2><p>Try a broader destination or choose a different stay type.</p><button className="button button-outline" onClick={() => { setQuery(''); setCategory('All stay types'); setGuestCount('Any guests'); setParams({}); setSearched(false) }}>Clear filters</button></div>}<div className="sample-disclaimer"><Sparkles size={15} /><span>{searched ? 'Search filters are applied to illustrative sample content only.' : 'Stayza’s live accommodation catalogue is not connected yet. These sample ideas are not bookable listings.'}</span></div></main>
+  return (
+    <main className="inner-page explore-page">
+      <Meta title="Explore Stays" description="Explore Stayza destination ideas in Wayanad, Munnar, and Kakkadampoyil." />
+      <PageIntro eyebrow="Find your somewhere" title="Explore stays" description="Choose a destination to explore room ideas and stay styles." />
+      <form className="destination-search-form" onSubmit={runSearch}>
+        <label className="destination-select">
+          <MapPin size={19} />
+          <span>
+            <b>Location</b>
+            <select value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Choose a destination">
+              <option value="">All destinations</option>
+              {stayDestinations.map((destination) => <option key={destination.id} value={destination.name}>{destination.name}</option>)}
+            </select>
+          </span>
+          <ChevronDown size={16} />
+        </label>
+        <button className="button button-green" disabled={loading}>
+          {loading ? <span className="button-spinner" /> : <Search size={17} />}
+          {loading ? 'Searching' : 'Search locations'}
+        </button>
+      </form>
+      <div className="results-heading">
+        <span>{visibleDestinations.length} {visibleDestinations.length === 1 ? 'destination' : 'destinations'}</span>
+        <span>Room details shown are examples, not live availability</span>
+      </div>
+      {visibleDestinations.length ? (
+        <div className="destination-results-grid">
+          {visibleDestinations.map((destination) => (
+            <article className={`place-card${expandedLocation === destination.id ? ' place-card--active' : ''}`} key={destination.id}>
+              <img src={destination.image} alt={`${destination.name} destination inspiration`} loading="lazy" />
+              <div className="place-card-copy">
+                <span className="eyebrow">Kerala destination</span>
+                <h2>{destination.name}</h2>
+                <p>{destination.description}</p>
+                <button className="text-link place-card-toggle" type="button" aria-expanded={expandedLocation === destination.id} onClick={() => setExpandedLocation(expandedLocation === destination.id ? '' : destination.id)}>
+                  {expandedLocation === destination.id ? 'Hide details' : 'Explore room ideas'}
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="empty-results">
+          <MapPin size={28} />
+          <h2>Choose one of our destinations</h2>
+          <p>Explore Wayanad, Munnar, or Kakkadampoyil.</p>
+          <button className="button button-outline" type="button" onClick={() => { setQuery(''); setParams({}); setExpandedLocation('') }}>Show all locations</button>
+        </div>
+      )}
+      {stayDestinations.filter((destination) => destination.id === expandedLocation).map((destination) => (
+        <section className="destination-detail" key={destination.id} aria-live="polite">
+          <div className="destination-detail-heading">
+            <span className="eyebrow">A closer look</span>
+            <h2>{destination.name}</h2>
+            <p>{destination.description} These are room-format ideas to help shape an enquiry.</p>
+          </div>
+          <div className="destination-detail-columns">
+            <div className="destination-detail-group">
+              <h3>Stay styles to explore</h3>
+              <div className="stay-style-list">{destination.stayStyles.map((style) => <span key={style}>{style}</span>)}</div>
+            </div>
+            <div className="destination-detail-group">
+              <h3>Sample room formats</h3>
+              <ul className="room-idea-list">
+                <li><span><BedDouble size={17} /><b>Couple room</b></span><small>Example setup for 1–2 guests</small></li>
+                <li><span><Users size={17} /><b>Family room</b></span><small>Example setup for 3–4 guests</small></li>
+                <li><span><House size={17} /><b>Entire cottage</b></span><small>Example setup for 2–5 guests</small></li>
+              </ul>
+            </div>
+          </div>
+          <div className="destination-detail-footer">
+            <p>Room names, guest capacity, facilities, pricing, and availability depend on the actual stay and must be confirmed with Stayza.</p>
+            <a className="button button-green" href={`${whatsapp}?text=${encodeURIComponent(`Hello Stayza, please share current stay options and room details for ${destination.name}.` )}`} target="_blank" rel="noreferrer">
+              Ask about {destination.name} <MessageCircle size={16} />
+            </a>
+          </div>
+        </section>
+      ))}
+      <div className="sample-disclaimer"><Sparkles size={15} /><span>Destination and room-format content is illustrative. No hotels, resorts, prices, or live availability are represented here.</span></div>
+    </main>
+  )
 }
 
 function CategoriesPage() {
