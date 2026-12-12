@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n api,web \"node server/index.js\" \"vite --port 5174 --bypass-lock\"",
+    "dev": "concurrently -n api,web \"node server/index.js\" \"vite --port 5174 --bypass-lock\"",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",

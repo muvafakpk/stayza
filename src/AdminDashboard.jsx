@@ -232,7 +232,7 @@ function AdminDashboard() {
         }
       } catch {
         if (active) {
-          setServiceError('The admin service is unavailable. Start the development app with npm run dev.')
+          setServiceError('The admin service is not available on this deployment. The Stayza Node.js backend must be deployed and connected for admin login to work.')
           setSession('anonymous')
         }
       }
