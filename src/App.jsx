@@ -33,8 +33,8 @@ const categories = [
 
 const stays = [
   { id: 'misty-hillside-retreat', name: 'Misty Hillside Retreat', location: 'Wayanad, Kerala', type: 'Nature Retreat', description: 'A peaceful sample stay tucked among green hills and quiet trails.', image: photos.nature, guests: 4, amenities: ['Mountain views', 'Garden', 'Breakfast'] },
-  { id: 'the-coconut-grove', name: 'The Coconut Grove', location: 'Varkala, Kerala', type: 'Private Pool Villas', description: 'A sample private villa for slow afternoons and salt-air evenings.', image: photos.villa, guests: 6, amenities: ['Private pool', 'Kitchen', 'Wi-Fi'] },
-  { id: 'monsoon-house', name: 'Monsoon House', location: 'Kumarakom, Kerala', type: 'Homestays', description: 'A sample waterside home inspired by Kerala’s gentle backwaters.', image: photos.homestay, guests: 3, amenities: ['Backwater views', 'Local dining', 'Garden'] },
+  { id: 'the-coconut-grove', name: 'The Coconut Grove', location: 'Munnar, Kerala', type: 'Private Pool Villas', description: 'A sample villa stay imagined among Munnar’s rolling high ranges.', image: photos.villa, guests: 6, amenities: ['Private pool', 'Kitchen', 'Wi-Fi'] },
+  { id: 'monsoon-house', name: 'Monsoon House', location: 'Kakkadampoyil, Kerala', type: 'Homestays', description: 'A sample homestay idea surrounded by quiet hills and forest paths.', image: photos.homestay, guests: 3, amenities: ['Forest views', 'Local dining', 'Garden'] },
 ]
 
 function Brand({ className = '' }) {
@@ -174,7 +174,7 @@ function HomePage() {
 
       <section className="why-section" id="our-way"><div className="why-intro"><span className="eyebrow">The Stayza way</span><h2>Good trips begin<br />with a <em>good feeling.</em></h2><p>Your perfect getaway starts with the right stay. We make the first step feel simple.</p><Link className="button button-outline" to="/about">Get to know us <ArrowRight size={16} /></Link></div><div className="benefit-grid">{[[ShieldCheck, 'Thoughtfully selected', 'A considered starting point for finding somewhere you will love.'], [Heart, 'Options for every budget', 'Explore different kinds of stays for all kinds of plans.'], [Search, 'Simple to explore', 'Find a place that fits the way you like to travel.'], [MessageCircle, 'A human to help', 'Talk to us when you would like a little guidance.']].map(([Icon, title, text], i) => <article className="benefit" key={title}><span className="benefit-number">0{i + 1}</span><Icon size={22} strokeWidth={1.6} /><h3>{title}</h3><p>{text}</p></article>)}</div></section>
 
-      <section className="destinations-section"><div className="section-top"><SectionHeading eyebrow="A place to begin" title="Explore beautiful destinations" description="A little inspiration from Kerala and its many moods." /><Link className="text-link desktop-link" to="/explore">Find your next place <ArrowRight size={15} /></Link></div><div className="destination-grid"><Link className="destination-card destination-large" to="/explore?destination=wayanad" style={{ '--destination-image': `url("${photos.nature}")` }}><span>Hill country</span><h3>Wayanad</h3><ArrowUpRight /></Link><Link className="destination-card destination-small" to="/explore?destination=backwaters" style={{ '--destination-image': `url("${photos.homestay}")` }}><span>Quiet waters</span><h3>Backwater country</h3><ArrowUpRight /></Link><Link className="destination-card destination-small" to="/explore?destination=coast" style={{ '--destination-image': `url("${photos.resort}")` }}><span>Coastal calm</span><h3>Kerala’s shoreline</h3><ArrowUpRight /></Link></div><p className="destination-note">Destination inspiration only. Stayza does not currently represent verified listings in these locations.</p></section>
+      <section className="destinations-section"><div className="section-top"><SectionHeading eyebrow="A place to begin" title="Explore beautiful destinations" description="Discover our main Kerala destinations: Wayanad, Munnar, and Kakkadampoyil." /><Link className="text-link desktop-link" to="/explore">Find your next place <ArrowRight size={15} /></Link></div><div className="destination-grid"><Link className="destination-card destination-large" to="/explore?destination=Wayanad" style={{ '--destination-image': `url("${photos.nature}")` }}><span>Hill country</span><h3>Wayanad</h3><ArrowUpRight /></Link><Link className="destination-card destination-small" to="/explore?destination=Munnar" style={{ '--destination-image': `url("${photos.cottage}")` }}><span>High ranges</span><h3>Munnar</h3><ArrowUpRight /></Link><Link className="destination-card destination-small" to="/explore?destination=Kakkadampoyil" style={{ '--destination-image': `url("${photos.homestay}")` }}><span>Forest escape</span><h3>Kakkadampoyil</h3><ArrowUpRight /></Link></div><p className="destination-note">Destination inspiration only. Stayza does not currently represent verified listings in these locations.</p></section>
 
       <section className="escape-banner" style={{ '--banner-image': `url("${photos.cottage}")` }}><div className="escape-inner"><span className="eyebrow">Make room for a little wonder</span><h2>Your next escape<br />is waiting.</h2><p>Whether it’s a peaceful weekend, a family vacation, or a memorable trip with friends, find the perfect place to stay with Stayza.</p><Link className="button button-gold" to="/explore">Explore stays <ArrowRight size={17} /></Link></div></section>
 
@@ -207,7 +207,14 @@ function ExplorePage() {
   const [guestCount, setGuestCount] = useState(params.get('guests') || 'Any guests')
   const [loading, setLoading] = useState(false)
   const [searched, setSearched] = useState(false)
-  const matches = stays
+  const destinationSearch = query.trim().toLowerCase()
+  const minimumGuests = Number.parseInt(guestCount, 10)
+  const matches = stays.filter((stay) => {
+    const destinationMatches = !destinationSearch || `${stay.location} ${stay.name}`.toLowerCase().includes(destinationSearch)
+    const categoryMatches = category === 'All stay types' || stay.type.toLowerCase() === category.toLowerCase()
+    const guestCountMatches = Number.isNaN(minimumGuests) || stay.guests >= minimumGuests
+    return destinationMatches && categoryMatches && guestCountMatches
+  })
   const runSearch = (event) => {
     event.preventDefault(); setLoading(true)
     window.setTimeout(() => { setParams({ ...(query ? { destination: query } : {}), ...(category !== 'All stay types' ? { category } : {}), ...(guestCount !== 'Any guests' ? { guests: guestCount } : {}) }); setLoading(false); setSearched(true) }, 300)
