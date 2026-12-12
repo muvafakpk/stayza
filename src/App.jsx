@@ -2,8 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bath, BedDouble, CalendarDays,
-  Camera, Check, ChevronDown, Compass, Heart, House, LayoutDashboard, MapPin, Menu,
-  MessageCircle, MoreHorizontal,
+  Camera, Check, ChevronDown, Compass, Heart, House, MapPin, Menu, MessageCircle,
   Mountain, Search, ShieldCheck, Sparkles, Users, Waves, X,
 } from 'lucide-react'
 import AdminDashboard from './AdminDashboard.jsx'
@@ -112,7 +111,6 @@ function Meta({ title, description }) {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [moreOpen, setMoreOpen] = useState(false)
   const location = useLocation()
   const nav = [
     ['Home', '/'], ['Explore Stays', '/explore'], ['Categories', '/categories'],
@@ -124,18 +122,11 @@ function Header() {
         <Brand />
         <nav className={`main-nav${menuOpen ? ' main-nav--open' : ''}`} aria-label="Main navigation">
           {nav.map(([label, href]) => <Link key={href} to={href} className={location.pathname === href ? 'nav-active' : ''} onClick={() => setMenuOpen(false)}>{label}</Link>)}
-          <Link className="mobile-admin-link" to="/admin" onClick={() => setMenuOpen(false)}><LayoutDashboard size={16} /> Admin login</Link>
           <Link className="nav-cta" to="/explore" onClick={() => setMenuOpen(false)}><Search size={16} /> Find Your Stay</Link>
         </nav>
-        <div className="header-tools">
-          <div className="header-more">
-            <button className="header-more-button" type="button" aria-label="More options" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}><MoreHorizontal size={22} /></button>
-            {moreOpen && <div className="header-more-menu"><Link to="/admin" onClick={() => setMoreOpen(false)}><LayoutDashboard size={15} /> Admin login</Link></div>}
-          </div>
-          <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
+        <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X /> : <Menu />}
+        </button>
       </div>
     </header>
   )
