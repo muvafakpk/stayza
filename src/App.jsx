@@ -2,9 +2,11 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bath, BedDouble, CalendarDays,
-  Camera, Check, ChevronDown, Compass, Heart, House, MapPin, Menu, MessageCircle,
+  Camera, Check, ChevronDown, Compass, Heart, House, LayoutDashboard, MapPin, Menu,
+  MessageCircle, MoreHorizontal,
   Mountain, Search, ShieldCheck, Sparkles, Users, Waves, X,
 } from 'lucide-react'
+import AdminDashboard from './AdminDashboard.jsx'
 import './App.css'
 
 const Instagram = Camera
@@ -110,6 +112,7 @@ function Meta({ title, description }) {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const location = useLocation()
   const nav = [
     ['Home', '/'], ['Explore Stays', '/explore'], ['Categories', '/categories'],
@@ -121,11 +124,18 @@ function Header() {
         <Brand />
         <nav className={`main-nav${menuOpen ? ' main-nav--open' : ''}`} aria-label="Main navigation">
           {nav.map(([label, href]) => <Link key={href} to={href} className={location.pathname === href ? 'nav-active' : ''} onClick={() => setMenuOpen(false)}>{label}</Link>)}
+          <Link className="mobile-admin-link" to="/admin" onClick={() => setMenuOpen(false)}><LayoutDashboard size={16} /> Admin login</Link>
           <Link className="nav-cta" to="/explore" onClick={() => setMenuOpen(false)}><Search size={16} /> Find Your Stay</Link>
         </nav>
-        <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X /> : <Menu />}
-        </button>
+        <div className="header-tools">
+          <div className="header-more">
+            <button className="header-more-button" type="button" aria-label="More options" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}><MoreHorizontal size={22} /></button>
+            {moreOpen && <div className="header-more-menu"><Link to="/admin" onClick={() => setMoreOpen(false)}><LayoutDashboard size={15} /> Admin login</Link></div>}
+          </div>
+          <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </header>
   )
@@ -154,7 +164,7 @@ function SearchPanel() {
     window.location.assign(`${whatsapp}?text=${encodeURIComponent(message)}`)
   }
   return <form className="search-panel" onSubmit={submit}>
-    <label className="search-field"><MapPin size={18} /><span><b>Destination</b><input aria-label="Destination" placeholder="Where to?" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} required /></span></label>
+    <label className="search-field"><MapPin size={18} /><span><b>Destination</b><select aria-label="Destination" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} required><option value="" disabled>Select a place</option><optgroup label="Main destinations"><option>Wayanad</option><option>Munnar</option><option>Kakkadampoyil</option></optgroup><optgroup label="More Kerala destinations"><option>Alappuzha (Alleppey)</option><option>Kochi</option><option>Thekkady</option><option>Kumarakom</option><option>Varkala</option><option>Kovalam</option><option>Athirappilly</option><option>Bekal</option><option>Vagamon</option></optgroup></select></span><ChevronDown className="select-chevron" size={15} /></label>
     <label className="search-field"><CalendarDays size={18} /><span><b>Check in</b><input aria-label="Check in date" type="date" value={form.checkin} onChange={(e) => setForm({ ...form, checkin: e.target.value })} required /></span></label>
     <label className="search-field"><CalendarDays size={18} /><span><b>Check out</b><input aria-label="Check out date" type="date" min={form.checkin || undefined} value={form.checkout} onChange={(e) => setForm({ ...form, checkout: e.target.value })} required /></span></label>
     <label className="search-field"><Users size={18} /><span><b>People</b><input aria-label="Number of people" type="number" min="1" max="30" value={form.guests} onChange={(e) => setForm({ ...form, guests: e.target.value })} required /></span></label>
@@ -375,7 +385,9 @@ function NotFound() {
 }
 
 function AppLayout() {
-  return <><ScrollManager /><IntroSplash /><Header /><Routes><Route path="/" element={<HomePage />} /><Route path="/explore" element={<ExplorePage />} /><Route path="/categories" element={<CategoriesPage />} /><Route path="/property/:propertyId" element={<PropertyPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFound />} /></Routes><Footer /><a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contact Stayza on WhatsApp"><MessageCircle size={22} /><span>Chat with us</span></a></>
+  const { pathname } = useLocation()
+  const isAdminPage = pathname === '/admin'
+  return <><ScrollManager />{!isAdminPage && <><IntroSplash /><Header /></>}<Routes><Route path="/" element={<HomePage />} /><Route path="/explore" element={<ExplorePage />} /><Route path="/categories" element={<CategoriesPage />} /><Route path="/property/:propertyId" element={<PropertyPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="/admin" element={<AdminDashboard />} /><Route path="*" element={<NotFound />} /></Routes>{!isAdminPage && <><Footer /><a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contact Stayza on WhatsApp"><MessageCircle size={22} /><span>Chat with us</span></a></>}</>
 }
 
 function App() {

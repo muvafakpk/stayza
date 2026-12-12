@@ -1,16 +1,35 @@
-# React + Vite
+# Stayza
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run locally
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Open `http://localhost:5174/`. The command starts Vite and the admin API together. Admin records are written to `server/data/business-records.json`, which is ignored by Git.
 
-## React Compiler
+## Admin dashboard
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the three-dot menu and select **Admin login**, or go to `/admin`. The dashboard includes monthly revenue charting, room totals, place records, and add/delete actions. The chart sums the price/revenue values entered for each month; it does not contain sample business data.
 
-## Expanding the ESLint configuration
+Local admin credentials are read by the server from `.env.local`, which is ignored by Git. This project’s local file is preconfigured for the credentials requested by the owner. Never commit `.env.local` or share its contents.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Production deployment
+
+This application needs a Node.js host; static hosting such as GitHub Pages cannot run the admin API. Build and start it with:
+
+```sh
+npm run build
+npm start
+```
+
+Configure these environment variables on the host:
+
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD` using a strong, unique password
+- `ADMIN_SESSION_SECRET` using a long, random secret
+- `API_PORT` if the host requires a specific port
+- `API_HOST=0.0.0.0` if required by the host
+
+Serve the app over HTTPS so the admin session cookie is secure. The JSON record file needs persistent disk storage; ephemeral hosting filesystems will lose records when the instance is replaced. For multiple server instances, move records to a shared database such as PostgreSQL or Supabase.

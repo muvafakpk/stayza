@@ -120,6 +120,67 @@
   transform: translateY(-2px);
 }
 
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-more {
+  position: relative;
+}
+
+.header-more-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #536057;
+  background: transparent;
+}
+
+.header-more-button:hover,
+.header-more-button[aria-expanded='true'] {
+  border-color: #dce2d7;
+  color: var(--forest);
+  background: #f0f1e8;
+}
+
+.header-more-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 158px;
+  padding: 5px;
+  border: 1px solid #e1e4da;
+  border-radius: 3px;
+  background: #fffefa;
+  box-shadow: 0 10px 24px rgba(27, 44, 32, .13);
+}
+
+.header-more-menu a {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  border-radius: 2px;
+  color: var(--forest);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.header-more-menu a:hover {
+  background: #f0f2e9;
+}
+
+.mobile-admin-link {
+  display: none !important;
+}
+
 .menu-toggle {
   display: none;
   width: 46px;
@@ -408,7 +469,8 @@
   font-weight: 800;
 }
 
-.search-field input {
+.search-field input,
+.search-field select {
   width: 100%;
   min-width: 0;
   padding: 0;
@@ -417,6 +479,21 @@
   color: #667167;
   background: transparent;
   font-size: 11px;
+}
+
+.search-field select {
+  appearance: none;
+  padding-right: 4px;
+  cursor: pointer;
+}
+
+.search-field select:focus-visible {
+  outline: none;
+}
+
+.search-field .select-chevron {
+  flex: 0 0 auto;
+  color: #7d877d;
 }
 
 .search-field input[type='date'] {
@@ -2227,6 +2304,9 @@
   }
   .main-nav > a:not(.nav-cta)::after { display: none; }
   .main-nav .nav-cta { min-height: 46px; margin-top: 12px; font-size: 11px; }
+  .header-tools { gap: 0; }
+  .header-more { display: none; }
+  .main-nav .mobile-admin-link { min-height: 47px; display: flex !important; align-items: center; gap: 8px; }
   .intro-splash { gap: 24px; }
   .brand--splash { width: min(150px, 50vw); }
   .brand--splash img { max-height: 24vh; }
@@ -2268,7 +2348,8 @@
   .search-field:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .search-field > svg { width: 15px; height: 15px; }
   .search-field b { font-size: 9px; }
-  .search-field input { font-size: 9px; }
+  .search-field input,
+  .search-field select { font-size: 9px; }
   .search-field input[type='date'] { max-width: 100%; font-size: 8px; }
   .search-submit { min-height: 47px; grid-column: span 2; margin-top: 6px; font-size: 10px; }
   .trust-strip { padding: 24px 13px; }
