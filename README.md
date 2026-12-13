@@ -1,35 +1,27 @@
 # Stayza
 
-## Run locally
+## Local development
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5174/`. The command starts Vite and the admin API together. Admin records are written to `server/data/business-records.json`, which is ignored by Git.
+Open the Vite URL printed in the terminal. The admin dashboard is available at `/admin`; the public homepage and site routes remain unchanged.
 
-## Admin dashboard
+## Supabase setup
 
-Open the three-dot menu and select **Admin login**, or go to `/admin`. The dashboard includes monthly revenue charting, room totals, place records, and add/delete actions. The chart sums the price/revenue values entered for each month; it does not contain sample business data.
+The admin dashboard uses one Supabase client in `src/utils/supabase.js`. Configure these Vite variables in `.env.local` for local development and in the deployment platform's build environment:
 
-Local admin credentials are read by the server from `.env.local`, which is ignored by Git. This project’s local file is preconfigured for the credentials requested by the owner. Never commit `.env.local` or share its contents.
-
-## Production deployment
-
-This application needs a Node.js host; static hosting such as GitHub Pages cannot run the admin API. Build and start it with:
-
-```sh
-npm run build
-npm start
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
-Configure these environment variables on the host:
+The publishable key is intended for browser use. Never put a `service_role` or secret key in Vite environment variables. Admin sign-in uses Supabase Authentication; there is no public signup flow. Database reads and writes go directly through the authenticated client and remain subject to the existing Row Level Security policies.
 
-- `ADMIN_EMAIL`
-- `ADMIN_PASSWORD` using a strong, unique password
-- `ADMIN_SESSION_SECRET` using a long, random secret
-- `API_PORT` if the host requires a specific port
-- `API_HOST=0.0.0.0` if required by the host
+The dashboard expects the existing `public.resorts` table to expose these columns: `id`, `place`, `resort_name`, `cost`, `revenue`, generated `profit`, and `entry_date`. The app does not create tables, policies, or profit values. Insert and update requests omit `profit` so the existing generated column calculates it.
 
-Serve the app over HTTPS so the admin session cookie is secure. The JSON record file needs persistent disk storage; ephemeral hosting filesystems will lose records when the instance is replaced. For multiple server instances, move records to a shared database such as PostgreSQL or Supabase.
+## Deployment
+
+For static hosting, set both `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the hosting platform's build environment, then rebuild and redeploy. The local `.env.local` file is ignored by Git and is not included in deployments automatically. Supabase Auth and the configured RLS policy must allow the intended admin account to access the `resorts` table.

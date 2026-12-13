@@ -825,11 +825,239 @@
   clip-path: inset(50%);
 }
 
+.analytics-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-refresh-button,
+.admin-cancel-button,
+.admin-edit-button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #dce4d9;
+  border-radius: 2px;
+  color: #506853;
+  background: #fffefa;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.admin-refresh-button:hover,
+.admin-cancel-button:hover,
+.admin-edit-button:hover {
+  border-color: #b7c8b3;
+  background: #f1f5ee;
+}
+
+.admin-refresh-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.refresh-spinning {
+  animation: admin-spin .8s linear infinite;
+}
+
+.analytics-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e8ebe4;
+  background: #f8f8f2;
+}
+
+.analytics-filter-row label,
+.resort-table-filters > label:not(.resort-search) {
+  display: grid;
+  gap: 5px;
+  color: #627064;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.analytics-filter-row select,
+.analytics-filter-row input,
+.resort-table-filters select,
+.resort-search input {
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #dfe5dc;
+  border-radius: 2px;
+  outline: 0;
+  color: #304536;
+  background: #fffefa;
+  font: inherit;
+  font-size: 9px;
+}
+
+.analytics-filter-row select:focus,
+.analytics-filter-row input:focus,
+.resort-table-filters select:focus,
+.resort-search input:focus {
+  border-color: #8ca487;
+  box-shadow: 0 0 0 2px rgba(125, 152, 120, .12);
+}
+
+.analytics-filter-caption {
+  margin-left: auto;
+  padding-bottom: 8px;
+  color: #899288;
+  font-size: 7px;
+}
+
+.admin-kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-inline-loading {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #778277;
+  font-size: 9px;
+}
+
+.resort-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.resort-chart-panel {
+  min-width: 0;
+}
+
+.resort-chart-panel .admin-panel-heading h2 {
+  font-size: 22px;
+}
+
+.resort-chart-canvas {
+  width: 100%;
+  height: 245px;
+  margin-top: 13px;
+}
+
+.resort-profit-canvas {
+  height: 280px;
+}
+
+.admin-chart-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #879186;
+  font-size: 9px;
+  text-align: center;
+}
+
+.admin-chart-empty svg {
+  color: #82967e;
+}
+
+.resort-record-form {
+  grid-template-columns: 1fr 1.25fr .8fr .8fr .85fr auto;
+}
+
+.resort-form-actions,
+.resort-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resort-form-actions .admin-primary-button {
+  min-width: 114px;
+}
+
+.admin-cancel-button {
+  min-height: 44px;
+}
+
+.resort-table-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.resort-search {
+  min-width: 190px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 9px;
+  border: 1px solid #dfe5dc;
+  border-radius: 2px;
+  color: #718071;
+  background: #fffefa;
+}
+
+.resort-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+}
+
+.resort-search:focus-within {
+  border-color: #8ca487;
+  box-shadow: 0 0 0 2px rgba(125, 152, 120, .12);
+}
+
+.resort-id-cell {
+  max-width: 100px;
+  overflow: hidden;
+  color: #899288 !important;
+  font-family: monospace;
+  font-size: 8px !important;
+  text-overflow: ellipsis;
+}
+
+.resort-name-cell {
+  color: #294733 !important;
+  font-weight: 800;
+}
+
+.resort-record-table {
+  min-width: 900px;
+}
+
+.resort-record-table td {
+  padding-block: 10px;
+}
+
+.resort-row-actions {
+  white-space: nowrap;
+}
+
+.admin-edit-button {
+  min-height: 28px;
+  color: #4a684e;
+}
+
+.admin-delete-button {
+  min-height: 28px;
+}
+
 @media (max-width: 980px) {
   .admin-layout { grid-template-columns: 178px minmax(0, 1fr); }
   .admin-sidebar { padding-inline: 10px; }
   .business-record-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .business-record-form .admin-add-button { grid-column: span 2; }
+  .resort-record-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .resort-record-form .resort-form-actions { grid-column: span 3; }
 }
 
 @media (max-width: 680px) {
@@ -877,10 +1105,22 @@
   .admin-kpi > span { grid-column: 1; }
   .admin-kpi strong { grid-column: 2; grid-row: 1 / span 2; font-size: 16px; }
   .admin-kpi small { grid-column: 1; }
+  .resort-chart-grid { grid-template-columns: 1fr; gap: 9px; }
+  .resort-chart-canvas { height: 220px; }
+  .resort-profit-canvas { height: 250px; }
+  .analytics-filter-row { align-items: stretch; }
+  .analytics-filter-row label { flex: 1 1 130px; }
+  .analytics-filter-caption { width: 100%; margin: 0; padding: 0; }
   .business-record-form { grid-template-columns: 1fr 1fr; gap: 9px; }
   .business-record-form label:first-child,
   .business-record-form label:nth-child(3) { grid-column: span 2; }
   .business-record-form .admin-add-button { grid-column: span 2; }
+  .resort-record-form { grid-template-columns: 1fr 1fr; }
+  .resort-record-form label:nth-child(2) { grid-column: span 2; }
+  .resort-record-form .resort-form-actions { grid-column: span 2; flex-wrap: wrap; }
+  .resort-table-filters { align-items: stretch; }
+  .resort-search { flex-basis: 100%; }
+  .resort-table-filters > label:not(.resort-search) { flex: 1; }
   .admin-table-meta { font-size: 7px; }
   .admin-record-table { min-width: 580px; }
   .admin-footer { font-size: 6px; }

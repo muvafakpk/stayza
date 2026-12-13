@@ -1,13 +1,13 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bath, BedDouble, CalendarDays,
   Camera, Check, ChevronDown, Compass, Heart, House, MapPin, Menu, MessageCircle,
   Mountain, Search, ShieldCheck, Sparkles, Users, Waves, X,
 } from 'lucide-react'
-import AdminDashboard from './AdminDashboard.jsx'
 import './App.css'
 
+const AdminDashboard = lazy(() => import('./AdminDashboard.jsx'))
 const Instagram = Camera
 const phone = '+919778014612'
 const whatsapp = `https://wa.me/${phone.slice(1)}`
@@ -378,7 +378,7 @@ function NotFound() {
 function AppLayout() {
   const { pathname } = useLocation()
   const isAdminPage = pathname === '/admin'
-  return <><ScrollManager />{!isAdminPage && <><IntroSplash /><Header /></>}<Routes><Route path="/" element={<HomePage />} /><Route path="/explore" element={<ExplorePage />} /><Route path="/categories" element={<CategoriesPage />} /><Route path="/property/:propertyId" element={<PropertyPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="/admin" element={<AdminDashboard />} /><Route path="*" element={<NotFound />} /></Routes>{!isAdminPage && <><Footer /><a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contact Stayza on WhatsApp"><MessageCircle size={22} /><span>Chat with us</span></a></>}</>
+  return <><ScrollManager />{!isAdminPage && <><IntroSplash /><Header /></>}<Routes><Route path="/" element={<HomePage />} /><Route path="/explore" element={<ExplorePage />} /><Route path="/categories" element={<CategoriesPage />} /><Route path="/property/:propertyId" element={<PropertyPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="/admin" element={<Suspense fallback={<main className="admin-loading">Loading admin dashboard…</main>}><AdminDashboard /></Suspense>} /><Route path="*" element={<NotFound />} /></Routes>{!isAdminPage && <><Footer /><a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contact Stayza on WhatsApp"><MessageCircle size={22} /><span>Chat with us</span></a></>}</>
 }
 
 function App() {
